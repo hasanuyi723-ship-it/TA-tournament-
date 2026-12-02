@@ -1,0 +1,6 @@
+{
+  "name": "ZVY TOUR",
+  "description": "Competitive mobile esports tournament platform for Battle Royale, Clash Squad, and Lone Wolf custom room matches.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

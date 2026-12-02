@@ -1,0 +1,15 @@
+export const ASSETS = {
+  logo: '/assets/aistudio/pwa-512x512_474b6fb7.png',
+  telegramBanner: '/src/assets/images/banner_telegram_promo_1796127804496.jpg',
+  emblemBR: '/src/assets/images/emblem_br_match_1796127803058.jpg',
+  emblemCS: '/src/assets/images/emblem_cs_match_1796127805311.jpg',
+  emblemLW: '/src/assets/images/emblem_lw_match_1796127806218.jpg',
+  bannerArena: '/src/assets/images/banner_esports_arena_1796130303311.jpg',
+  bannerRewards: '/src/assets/images/banner_trophy_rewards_1796130304626.jpg',
+  bannerClash: '/src/assets/images/banner_clash_squad_1796130305024.jpg',
+  bannerProLeague: '/src/assets/images/banner_pro_league_1796130305103.jpg',
+  storyStage: '/src/assets/images/story_realistic_stage_1796131286469.jpg',
+  storyDuel: '/src/assets/images/story_realistic_duel_1796131286259.jpg',
+  storyTrophy: '/src/assets/images/story_realistic_trophy_1796131286772.jpg',
+  storySquad: '/src/assets/images/story_realistic_squad_1796131289101.jpg',
+} as const;

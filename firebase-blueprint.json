@@ -1,0 +1,242 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Registered TA TOUR player or administrator account with wallet balances, ban status, and match stats.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "zvyId": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "balance": { "type": "number" },
+        "depositedBalance": { "type": "number" },
+        "winningBalance": { "type": "number" },
+        "matchesPlayed": { "type": "number" },
+        "totalKills": { "type": "number" },
+        "totalWon": { "type": "number" },
+        "dailyWithdrawsUsed": { "type": "number" },
+        "lastWithdrawDate": { "type": "string", "maxLength": 20 },
+        "avatarUrl": { "type": "string", "maxLength": 350000 },
+        "role": { "type": "string", "enum": ["user", "admin"] },
+        "banned": { "type": "boolean" },
+        "banReason": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "uid", "zvyId", "username", "email", "phone",
+        "balance", "depositedBalance", "winningBalance",
+        "matchesPlayed", "totalKills", "totalWon",
+        "dailyWithdrawsUsed", "lastWithdrawDate", "role",
+        "createdAt", "updatedAt"
+      ]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Wallet ledger record belonging to a user.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "type": {
+          "type": "string",
+          "enum": ["deposit", "withdraw", "entry_fee", "winning", "transfer", "refund", "cut"]
+        },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "maxLength": 40 },
+        "accountNumber": { "type": "string", "maxLength": 32 },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "pending", "rejected"]
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "type", "title", "amount", "status", "createdAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "Alert message sent to a specific player.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "userId": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "category": { "type": "string", "enum": ["app", "matches", "yours"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "timeAgo": { "type": "string", "maxLength": 60 },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "title", "body", "timeAgo", "read", "createdAt"]
+    },
+    "Match": {
+      "title": "Match",
+      "description": "Live tournament match synced across all player and admin devices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "matchNumber": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "category": { "type": "string", "enum": ["BR", "CS", "LW", "ONE_HP"] },
+        "subCategory": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "scheduleLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "startsAtMs": { "type": "number" },
+        "prizePool": { "type": "number" },
+        "perKill": { "type": "number" },
+        "entryFee": { "type": "number" },
+        "entryType": { "type": "string", "enum": ["Solo", "Duo", "Squad", "1v1", "2v2", "4v4"] },
+        "playersPerSlot": { "type": "number" },
+        "map": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "version": { "type": "string", "enum": ["TPP", "FPP"] },
+        "deviceMode": { "type": "string", "enum": ["PC & Mobile", "Mobile", "PC"] },
+        "totalSlots": { "type": "number" },
+        "participants": { "type": "array" },
+        "roomId": { "type": "string", "maxLength": 64 },
+        "roomPassword": { "type": "string", "maxLength": 64 },
+        "roomVisibleBeforeMin": { "type": "number" },
+        "rulesBn": { "type": "array" },
+        "rulesEn": { "type": "array" },
+        "prizeBreakdown": { "type": "array" },
+        "status": { "type": "string", "enum": ["upcoming", "live", "completed"] },
+        "winPoolDrafts": { "type": "object" },
+        "resultDrafts": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id", "matchNumber", "category", "subCategory", "title", "scheduleLabel",
+        "startsAtMs", "prizePool", "perKill", "entryFee", "entryType", "playersPerSlot",
+        "map", "version", "totalSlots", "participants", "roomId", "roomPassword",
+        "roomVisibleBeforeMin", "rulesBn", "rulesEn", "prizeBreakdown", "status", "updatedAt"
+      ]
+    },
+    "MatchResult": {
+      "title": "MatchResult",
+      "description": "Completed tournament standings synced across all devices.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "matchNumber": { "type": "string", "minLength": 2, "maxLength": 24 },
+        "title": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "category": { "type": "string", "enum": ["BR", "CS", "LW", "ONE_HP"] },
+        "subCategory": { "type": "string", "minLength": 2, "maxLength": 32 },
+        "subCategoryLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "dateLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "prizePool": { "type": "number" },
+        "perKill": { "type": "number" },
+        "entryFee": { "type": "number" },
+        "entryType": { "type": "string", "maxLength": 24 },
+        "version": { "type": "string", "enum": ["TPP", "FPP"] },
+        "map": { "type": "string", "maxLength": 50 },
+        "standings": { "type": "array" }
+      },
+      "required": [
+        "id", "matchNumber", "title", "category", "subCategory", "subCategoryLabel",
+        "dateLabel", "prizePool", "perKill", "entryFee", "entryType", "version", "map", "standings"
+      ]
+    },
+    "AppConfig": {
+      "title": "AppConfig",
+      "description": "Global TA TOUR support, payment numbers, limits, welcome notice, tutorial videos, and storyboard slides.",
+      "type": "object",
+      "properties": {
+        "supportWhatsapp": { "type": "string", "minLength": 10, "maxLength": 20 },
+        "supportName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "depositNumbers": { "type": "object" },
+        "minDeposit": { "type": "number" },
+        "minWithdraw": { "type": "number" },
+        "welcomeNotice": { "type": "string", "maxLength": 3000 },
+        "tutorialVideos": { "type": "object" },
+        "storyboardSlides": { "type": "array" },
+        "resetEpoch": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["supportWhatsapp", "supportName", "updatedAt"]
+    },
+    "LeaderboardRecord": {
+      "title": "LeaderboardRecord",
+      "description": "Public non-PII earnings ranking entry for tournament winners.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "username": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "matchesPlayed": { "type": "number" },
+        "earnings": { "type": "number" },
+        "avatarUrl": { "type": "string", "maxLength": 350000 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "matchesPlayed", "earnings", "updatedAt"]
+    },
+    "SmsTransaction": {
+      "title": "SmsTransaction",
+      "description": "Claimable mobile financial Transaction ID from bKash/Nagad/Rocket SMS forwarder or Admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 2, "maxLength": 64 },
+        "trxId": { "type": "string", "minLength": 4, "maxLength": 64 },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["bKash", "Nagad", "Rocket", "BKASH & NAGAD"] },
+        "sender": { "type": "string", "maxLength": 32 },
+        "rawMessage": { "type": "string", "maxLength": 600 },
+        "source": { "type": "string", "enum": ["sms", "admin"] },
+        "status": { "type": "string", "enum": ["pending", "verified"] },
+        "claimedByUserId": { "type": "string", "maxLength": 128 },
+        "claimedByZvyId": { "type": "string", "maxLength": 24 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "verifiedAt": { "type": "string", "maxLength": 40 }
+      },
+      "required": ["id", "trxId", "amount", "method", "source", "status", "createdAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Database-verified administrator entry.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 120 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private player profile, wallet balances, ban flags, and match statistics."
+    },
+    "/users/{userId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "User deposit, withdrawal, refund, cut, entry fee, and winning history."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/Notification" },
+      "description": "User-specific notifications and alerts."
+    },
+    "/matches/{matchId}": {
+      "schema": { "$ref": "#/entities/Match" },
+      "description": "Live tournament matches updated by admin and joined by players."
+    },
+    "/results/{resultId}": {
+      "schema": { "$ref": "#/entities/MatchResult" },
+      "description": "Published tournament match results."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardRecord" },
+      "description": "Public tournament earnings leaderboard ranked by highest winnings."
+    },
+    "/appConfig/{configId}": {
+      "schema": { "$ref": "#/entities/AppConfig" },
+      "description": "Global app configuration document."
+    },
+    "/smsTransactions/{trxDocId}": {
+      "schema": { "$ref": "#/entities/SmsTransaction" },
+      "description": "SMS-forwarded and admin-generated TrxIDs for auto-verified deposits."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Administrator registry for RBAC rule verification."
+    }
+  }
+}
